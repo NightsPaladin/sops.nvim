@@ -76,7 +76,10 @@ function M.setup(user_config)
             vim.notify(m[1], m[2], m[3])
           end
         end)
-      else
+      elseif vim.bo[bufnr].buftype == "" then
+        -- Only normal file buffers can be written. Writing a special buffer
+        -- (terminal, quickfix, checkhealth, ...) fails with E382 and leaks a
+        -- stacktrace; those buffers are not writable anyway, so skip them.
         vim.cmd("write!")
       end
     end,
